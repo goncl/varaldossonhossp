@@ -8,11 +8,13 @@
 
 body {
   font-family: 'Open Sans', sans-serif;
-  background: url('../imagens/fundo-nuvens.png') no-repeat center center fixed;
+  background: url('../img/fundo-nuvens.png') no-repeat center center fixed;
   background-size: cover;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-bottom: 70px;
+  box-sizing: border-box;
 }
 
 /* Cabeçalho */
@@ -43,11 +45,14 @@ header {
 }
 
 .menu-esquerda li,
+.dropdown-item li,
 .menu-direita li {
   margin: 0 10px;
+  text-decoration: none;
 }
 
 .menu-esquerda a,
+.dropbtn a,
 .menu-direita a {
   color: white;
   text-decoration: none;
@@ -55,8 +60,35 @@ header {
 }
 
 .menu-esquerda a:hover,
+.dropbtn a:hover,
 .menu-direita a:hover {
   text-decoration: underline;
+}
+.dropdown-content {
+  display: none; /* Esconde o conteúdo por padrão */
+  position: absolute;
+  background-color: #4a90e2;
+  min-width: 270px;
+  z-index: 1; /* Garante que fique acima de outros elementos */
+}
+
+.dropdown-item, .dropbtn {
+    position: relative; /* Adicione isso para ancorar o dropdown-content */
+    margin: 20px;
+}
+
+.dropdown-content a {
+  padding: 12px 12px;
+  display: block; /* Cada link em sua própria linha */
+}
+
+.dropdown-content a:hover {
+  background-color: #4a90e2;
+}
+
+/* Mostra o menu suspenso quando o mouse passa sobre o container */
+.dropdown-item:hover .dropdown-content {
+  display: block; 
 }
 
 /* Conteúdo principal */
@@ -95,10 +127,53 @@ main {
   background-color: #357ABD;
 }
 
+/* Opcional: Se a lista estiver dentro de uma seção */
+.pontos-lista {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
 /* Rodapé */
-footer {
+.footer {
   text-align: center;
   padding: 10px;
   background: rgba(255, 255, 255, 0.8);
   font-size: 14px;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  z-index: 1000;
 }
+/* Tabela */
+.tabela-pontos {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .tabela-pontos th, .tabela-pontos td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        .tabela-pontos th {
+            background-color: #f2f2f2;
+        }
+        .btn-acao {
+            padding: 5px 10px;
+            margin-right: 5px;
+            border: none;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        .btn-editar { background-color: #ffc107; color: #333; }
+        .btn-excluir { background-color: #dc3545; color: white; }
+        .btn-novo {
+            display: inline-block;
+            background-color: #28a745;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
