@@ -18,16 +18,14 @@ $uController = new UsuarioController();
 
 // 3. Tenta listar todos os pontos
 $usuarios = $uController->listar(); 
-
-// Incluir o header (se usar um arquivo comum)
-require_once 'includes/header.php'; 
 ?>
 
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Gerenciar Pontos de Coleta</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Usuários</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <?php require_once 'includes/header.php'; ?>

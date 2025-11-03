@@ -11,6 +11,7 @@
         private $dataCriacao;
         private $valorEstimado;
         private $doadorId;
+        private $dataEntrega;
 
         // =======================================================
         //              1. GETTERS & SETTERS 
@@ -45,6 +46,9 @@
         // DoadorId
         public function setDoadorId($doadorId) { $this->doadorId = $doadorId; }
         public function getDoadorId() { return $this->doadorId; }
+        // DataEntrega
+        public function setDataEntrega($dataEntrega) { $this->dataEntrega = $dataEntrega; }
+        public function getDataEntrega() { return $this->dataEntrega; }
 
         // =======================================================
         //              2. MÉTODOS CRUD
@@ -376,26 +380,49 @@
          * @param int $id ID da cartinha.
          * @return bool Retorna true em caso de sucesso.
          */
-        public function finalizarNoBD($id)
+        public function finalizarEntregaNoBD($cartinhaId)
         {
+            // 1. Conexão
             require_once 'ConexaoBD.php';
             $con = new ConexaoBD();
             $conn = $con->conectar();
             if ($conn->connect_error) {
+                error_log("Erro de Conexão: " . $conn->connect_error); 
                 return false;
             }
+
+            // 2. Variáveis a serem inseridas/atualizadas
+            $dataEntrega = date('Y-m-d H:i:s'); 
+            $novoEstatus = 'Entregue';
             
-            // Define o Estatus como 'Entregue'
-            $sql = "UPDATE cartinhas SET Estatus = 'Entregue' WHERE Id = ?";
-            $stmt = $conn->prepare($sql);
+            // 3. SQL: Atualiza Estatus E DataEntrega (usando DataEntrega para o timestamp)
+            $sql = "UPDATE cartinhas SET Estatus = ?, DataEntrega = ? WHERE Id = ?";
             
-            $stmt->bind_param("i", $id); 
+            if ($stmt = $conn->prepare($sql)) {
+                
+                // 4. BIND CORRETO: "ssi" 
+                if (!$stmt->bind_param("ssi", $novoEstatus, $dataEntrega, $cartinhaId)) {
+                    error_log("ERRO (BIND_PARAM): Tipos/Variáveis não correspondem. Cartinha ID: " . $cartinhaId);
+                    $stmt->close();
+                    $conn->close();
+                    return false;
+                }
+                
+                $sucesso = $stmt->execute();
+
+                if (!$sucesso) {
+                    error_log("ERRO (EXECUTE): " . $stmt->error . " | Cartinha ID: " . $cartinhaId);
+                }
+                
+                $stmt->close();
+                $conn->close();
+                
+                return $sucesso;
+            }
             
-            $sucesso = $stmt->execute();
-            
-            $stmt->close();
-            $conn->close();
-            return $sucesso;
+            error_log("Erro na preparação da SQL: " . $conn->error);
+            if (isset($conn)) $conn->close();
+            return false;
         }
 
         /**
@@ -424,5 +451,95 @@
             $stmt->close();
             $conn->close();
             return $sucesso;
+        }
+
+        /**
+         * Busca cartinhas com status 'Finalizada' para um doador específico.
+         * @param int $doadorId
+         * @return mysqli_result|false
+         */
+        public function listarFinalizadasPorDoadorIdBD($doadorId, $limite = null)
+        {
+            // 1. Criação da Conexão Local
+            require_once 'ConexaoBD.php';
+            $con = new ConexaoBD();
+            $conn = $con->conectar();
+            
+            if ($conn->connect_error) {
+                return false;
+            }
+            
+            $sql = "
+                SELECT 
+                    c.*, 
+                    pc.Nome AS nomePontoColeta, 
+                    pc.Endereco AS enderecoPontoColeta
+                FROM 
+                    cartinhas c
+                LEFT JOIN 
+                    pontoscoleta pc ON c.PontoColetaId = pc.Id
+                WHERE 
+                    c.DoadorId = ? AND c.Estatus = 'Entregue' 
+                ORDER BY 
+                    c.DataEntrega DESC
+            ";
+            
+            if ($limite) {
+                 // Usa LIMIT no SQL se o limite for fornecido
+                $sql .= " LIMIT " . (int)$limite;
+            }
+            
+            if ($stmt = $conn->prepare($sql)) {
+                $stmt->bind_param("i", $doadorId);
+                $stmt->execute();
+                $resultado = $stmt->get_result();
+                $stmt->close();
+                $conn->close();
+                return $resultado;
+            }
+            
+            if (isset($conn)) $conn->close(); 
+            return false;
+        }
+
+        /**
+         * Busca as últimas N cartinhas finalizadas no geral.
+         * @param int $limite
+         * @return mysqli_result|false
+         */
+        public function listarUltimasFinalizadasGeralBD($limite)
+        {
+            // 1. Criação da Conexão Local
+            require_once 'ConexaoBD.php';
+            $con = new ConexaoBD();
+            $conn = $con->conectar();
+
+            if ($conn->connect_error) {
+                return false;
+            }
+            
+            $sql = "
+                SELECT 
+                    * FROM 
+                    cartinhas
+                WHERE 
+                    Estatus = 'Entregue' 
+                ORDER BY 
+                    DataEntrega DESC
+                LIMIT ?;
+            ";
+            
+            // 2. Uso da variável local $conn
+            if ($stmt = $conn->prepare($sql)) {
+                $stmt->bind_param("i", $limite);
+                $stmt->execute();
+                $resultado = $stmt->get_result();
+                $stmt->close();
+                $conn->close();
+                return $resultado;
+            }
+            
+            if (isset($conn)) $conn->close();
+            return false;
         }
     }

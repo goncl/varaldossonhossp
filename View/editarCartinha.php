@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['btnAtualizar'])) {
         $dirUpload = '../img/'; // Ajuste o diretório conforme a sua estrutura
         
         // CUIDADO! Adicione a lógica de sanitização de nome e extensão de arquivo real aqui
-        $extensao = pathinfo($_FILES['Imagem']['name'], PATHINFO_EXTENSION);
+        $extensao = pathinfo($_FILES['imagem']['name'], PATHINFO_EXTENSION);
         $novoNomeArquivo = uniqid() . "." . $extensao;
         $caminhoCompleto = $dirUpload . $novoNomeArquivo;
         
@@ -98,59 +98,61 @@ if ($cartinhaId) {
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Editar Cartinha #<?php echo $cartinha['Id']; ?></title>
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 <?php require_once 'includes/header.php'; ?>
+    <main>
+        <h1>✏️ Editando Cartinha #<?php echo $cartinha['Id']; ?></h1>
 
-    <h1>✏️ Editando Cartinha #<?php echo $cartinha['Id']; ?></h1>
-
-    <?php if ($mensagem): ?>
-        <p style="padding: 10px; border: 1px solid #ccc; background: #f9f9f9; color: red;"><?php echo $mensagem; ?></p>
-    <?php endif; ?>
-
-    <p><a href="gerenciarCartinha.php">← Voltar para o Gerenciamento</a></p>
-
-    <form action="editarCartinha.php" method="POST" enctype="multipart/form-data">
-        
-        <input type="hidden" name="id" value="<?php echo $cartinha['Id']; ?>">
-        <input type="hidden" name="imagemAntiga" value="<?php echo htmlspecialchars($cartinha['Imagem'] ?? ''); ?>">
-
-        <label for="nomeCrianca">Nome da Criança:</label><br>
-        <input type="text" id="nomeCrianca" name="nomeCrianca" value="<?php echo htmlspecialchars($cartinha['NomeCrianca']); ?>" required><br><br>
-
-        <label for="idade">Idade:</label><br>
-        <input type="number" id="idade" name="idade" value="<?php echo $cartinha['Idade']; ?>" required><br><br>
-        
-        <label for="sonho">Sonho (Descrição):</label><br>
-        <textarea id="sonho" name="sonho" rows="5" required><?php echo htmlspecialchars($cartinha['Sonho']); ?></textarea><br><br>
-        
-        <label for="estatus">Status:</label><br>
-        <select id="estatus" name="estatus" required>
-            <?php 
-            $statusOptions = ['Disponivel', 'Adotada', 'Entregue'];
-            foreach ($statusOptions as $status):
-                $selected = ($cartinha['Estatus'] == $status) ? 'selected' : '';
-                echo "<option value=\"{$status}\" {$selected}>{$status}</option>";
-            endforeach;
-            ?>
-        </select><br><br>
-        
-        <label for="valorEstimado">Valor Estimado (R$):</label><br>
-        <input type="number" step="0.01" id="valorEstimado" name="valorEstimado" value="<?php echo htmlspecialchars($cartinha['ValorEstimado'] ?? ''); ?>"><br><br>
-        
-        <label for="pontoColetaId">Ponto de Coleta ID (opcional):</label><br>
-        <input type="number" id="pontoColetaId" name="pontoColetaId" value="<?php echo htmlspecialchars($cartinha['PontoColetaId']); ?>"><br><br>
-        
-        <label for="imagem">Nova Imagem (opcional):</label><br>
-        <input type="file" id="imagem" name="imagem" accept="image/*"><br>
-        
-        <?php if (!empty($cartinha['Imagem'])): ?>
-            <p>Imagem Atual:</p>
-            <img src="../<?php echo htmlspecialchars($cartinha['Imagem']); ?>" alt="Imagem da Cartinha" style="max-width: 150px; height: auto;"><br><br>
+        <?php if ($mensagem): ?>
+            <p style="padding: 10px; border: 1px solid #ccc; background: #f9f9f9; color: red;"><?php echo $mensagem; ?></p>
         <?php endif; ?>
 
-        <button type="submit" name="btnAtualizar">Salvar Alterações</button>
-        <a href="gerenciarCartinha.php" class="btn btn-primary">Cancelar</a>
-    </form>
+        <p><a href="gerenciarCartinha.php">← Voltar para o Gerenciamento</a></p>
 
+        <form action="editarCartinha.php" method="POST" enctype="multipart/form-data">
+            
+            <input type="hidden" name="id" value="<?php echo $cartinha['Id']; ?>">
+            <input type="hidden" name="imagemAntiga" value="<?php echo htmlspecialchars($cartinha['Imagem'] ?? ''); ?>">
+
+            <label for="nomeCrianca">Nome da Criança:</label><br>
+            <input type="text" id="nomeCrianca" name="nomeCrianca" value="<?php echo htmlspecialchars($cartinha['NomeCrianca']); ?>" required><br><br>
+
+            <label for="idade">Idade:</label><br>
+            <input type="number" id="idade" name="idade" value="<?php echo $cartinha['Idade']; ?>" required><br><br>
+            
+            <label for="sonho">Sonho (Descrição):</label><br>
+            <textarea id="sonho" name="sonho" rows="5" required><?php echo htmlspecialchars($cartinha['Sonho']); ?></textarea><br><br>
+            
+            <label for="estatus">Status:</label><br>
+            <select id="estatus" name="estatus" required>
+                <?php 
+                $statusOptions = ['Disponivel', 'Adotada', 'Entregue'];
+                foreach ($statusOptions as $status):
+                    $selected = ($cartinha['Estatus'] == $status) ? 'selected' : '';
+                    echo "<option value=\"{$status}\" {$selected}>{$status}</option>";
+                endforeach;
+                ?>
+            </select><br><br>
+            
+            <label for="valorEstimado">Valor Estimado (R$):</label><br>
+            <input type="number" step="0.01" id="valorEstimado" name="valorEstimado" value="<?php echo htmlspecialchars($cartinha['ValorEstimado'] ?? ''); ?>"><br><br>
+            
+            <label for="pontoColetaId">Ponto de Coleta ID (opcional):</label><br>
+            <input type="number" id="pontoColetaId" name="pontoColetaId" value="<?php echo htmlspecialchars($cartinha['PontoColetaId']); ?>"><br><br>
+            
+            <label for="imagem">Nova Imagem (opcional):</label><br>
+            <input type="file" id="imagem" name="imagem" accept="image/*"><br>
+            
+            <?php if (!empty($cartinha['Imagem'])): ?>
+                <p>Imagem Atual:</p>
+                <img src="../<?php echo htmlspecialchars($cartinha['Imagem']); ?>" alt="Imagem da Cartinha" style="max-width: 150px; height: auto;"><br><br>
+            <?php endif; ?>
+
+            <button type="submit" name="btnAtualizar">Salvar Alterações</button>
+            <a href="gerenciarCartinha.php" class="btn btn-primary">Cancelar</a>
+        </form>
+    </main>           
 <?php require_once 'includes/footer.php'; ?>

@@ -127,7 +127,7 @@
             )) {
                 // Sucesso: Redireciona para a área principal.
                 // A sessão já foi atualizada com o novo Tipo='Doador' dentro do método.
-                header("Location: ../cartinhas.php"); 
+                header("Location: ../View/cartinhas.php"); 
                 exit();
             } else {
                 // Falha: Pode ser erro de BD (conexão ou foreign key).
@@ -226,6 +226,11 @@
                 } 
                 
             } else {
+                if ($usuarioLogado instanceof Usuarios) {
+                    $_SESSION['redirect_to'] = "../View/cartinhas.php?msg=sejaDoador"; // Ou a URL original de adoção
+                    header('Location: ../View/cadastroDoador.php?msg=completeCadastro');
+                    exit();
+                }
                 // Redireciona para o login se não for doador ou não estiver logado
                 // Salva o destino para voltar depois do login 
                 $_SESSION['redirect_to'] = "carrinho.php"; // Ou a view que mostra a cartinha
@@ -340,7 +345,6 @@
         // =====================================================================
         case isset($_GET["acao"]) && isset($_GET["cartinhaId"]):
             
-            // Verifica se a ação é uma das que estamos esperando
             $acao = $_GET["acao"];
             $cartinhaId = $_GET["cartinhaId"];
             require_once 'CarrinhoController.php'; 
@@ -444,5 +448,8 @@
             // 4. Redireciona de volta para a tela de gerenciamento
             header("Location: ../View/gerenciarUsuario.php");
             exit();
-            break;    
+            break;
+            
+        // ... (Trecho que você adicionou) ...
+
     }

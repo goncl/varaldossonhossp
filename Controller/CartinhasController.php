@@ -5,7 +5,7 @@ if(!isset($_SESSION))
 }
     
     // Incluir o Model Cartinhas.php
-    require_once '../Model/Cartinhas.php'; 
+    require_once __DIR__ . '/../Model/Cartinhas.php';
 
     class CartinhasController{
 
@@ -139,5 +139,24 @@ if(!isset($_SESSION))
             $cartinha = new Cartinhas();
             
             return $cartinha->listarPorDoadorIdBD($doadorId);
+        }
+
+        // No seu CartinhasController.php
+
+        public function listarCartinhasFinalizadas($doadorId, $limite = null) {
+            require_once '../Model/Cartinhas.php';
+            $cartinha = new Cartinhas();
+            
+            // Chama o método do Model, passando o doadorId e o limite para a filtragem
+            return $cartinha->listarFinalizadasPorDoadorIdBD($doadorId, $limite);
+        }
+
+        // E para o index, um método geral para as últimas 3 finalizadas no sistema (se quiser)
+        public function listarUltimasCartinhasFinalizadasGeral($limite = 4) {
+            require_once __DIR__ . '/../Model/Cartinhas.php';
+            $cartinha = new Cartinhas();
+            
+            // Chama o método do Model
+            return $cartinha->listarUltimasFinalizadasGeralBD($limite);
         }
     }

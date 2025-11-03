@@ -146,34 +146,150 @@ main {
 }
 /* Tabela */
 .tabela-pontos {
-            width: 90%;
-            margin: 20px auto;
-            border-collapse: collapse;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        .tabela-pontos th, .tabela-pontos td {
-            padding: 12px;
-            border: 1px solid #ddd;
-            text-align: left;
-        }
-        .tabela-pontos th {
-            background-color: #f2f2f2;
-        }
-        .btn-acao {
-            padding: 5px 10px;
-            margin-right: 5px;
-            border: none;
-            cursor: pointer;
-            border-radius: 3px;
-        }
-        .btn-editar { background-color: #ffc107; color: #333; }
-        .btn-excluir { background-color: #dc3545; color: white; }
-        .btn-novo {
-            display: inline-block;
-            background-color: #28a745;
-            color: white;
-            padding: 10px 15px;
-            text-decoration: none;
-            border-radius: 5px;
-            margin-bottom: 20px;
-        }
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.tabela-pontos th, .tabela-pontos td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+.tabela-pontos th {
+    background-color: #f2f2f2;
+}
+.btn-acao {
+    padding: 5px 10px;
+    margin-right: 5px;
+    border: none;
+    cursor: pointer;
+    border-radius: 3px;
+}
+.btn-editar { background-color: #ffc107; color: #333; }
+.btn-excluir { background-color: #dc3545; color: white; }
+.btn-novo {
+    display: inline-block;
+    background-color: #28a745;
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+/* --- Estilos Gerais para as novas seções --- */
+
+/* Contêiner do Histórico (no carrinho.php) */
+.historico-container {
+    margin-top: 50px;
+    padding: 30px;
+    background-color: #f7f7f7; /* Um cinza claro para diferenciar da seção ativa */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.historico-container h1, .historico-container h2 {
+    color: #4CAF50; /* Cor verde para sucesso/realização */
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* Linha divisória com estilo */
+.historico-container hr {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0), #ccc, rgba(0, 0, 0, 0));
+    margin: 30px 0;
+}
+
+/* Estilo para itens finalizados (aplicado em 'carrinho.php') */
+.finalizado-item {
+    border: 1px solid #c8e6c9; /* Borda mais suave */
+    background-color: #e8f5e9; /* Fundo bem claro */
+    opacity: 0.85; /* Levemente transparente para indicar que estão 'no passado' */
+    transition: opacity 0.3s;
+    position: relative;
+    /* Remove botões/elementos irrelevantes do histórico */
+}
+
+.finalizado-item:hover {
+    opacity: 1;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.3); /* Sombra verde suave no hover */
+}
+
+.finalizado-item img {
+    /* Ajusta a imagem no modo finalizado, se necessário */
+    filter: grayscale(10%); /* Dá um leve toque de histórico na imagem */
+}
+
+/* Tag de status "SONHO REALIZADO" */
+.tag-finalizado {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #4CAF50;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 0.8em;
+}
+
+/* --- Estilos para o bloco no index.php --- */
+
+.ultimas-finalizadas {
+    padding: 40px 20px;
+    text-align: center;
+    background-color: #fff9e6; /* Um amarelo suave para destacar a seção */
+    border-top: 2px solid #ffcc00;
+}
+
+.ultimas-finalizadas h2 {
+    color: #ff9800; /* Laranja para o título de destaque */
+}
+
+/* Grid para as 3 últimas cartinhas */
+.cartinhas-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px; /* Espaçamento entre os itens */
+    margin-top: 30px;
+}
+
+.finalizada-index {
+    width: 300px; /* Largura fixa para os cards */
+    padding: 15px;
+    border-radius: 8px;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.finalizada-index:hover {
+    transform: translateY(-5px);
+}
+
+.foto-finalizada {
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.sonho-realizado {
+    color: #4CAF50;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Responsividade básica para telas menores */
+@media (max-width: 900px) {
+    .cartinhas-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+

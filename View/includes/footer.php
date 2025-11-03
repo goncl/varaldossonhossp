@@ -3,7 +3,7 @@ if (!defined('BASE_URL')) {
 define('BASE_URL', '/varaldossonhossp/'); 
 }
 ?>
-<footer class="footer">
+    <footer class="footer">
         <div class="container-footer">
             <p>&copy; <?php echo date("Y"); ?> Varal dos Sonhos | Desenvolvido com amor 💙</p>
             <nav>

@@ -4,11 +4,6 @@ if (!defined('BASE_URL')) {
     define('BASE_URL', '/varaldossonhossp/'); 
 }
 ?>
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <link rel="stylesheet" href="<?php echo BASE_URL; ?>css/style.css"> 
-</head>
 <body>
     <header>
         <div class="container-header">

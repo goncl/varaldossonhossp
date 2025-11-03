@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3307
--- Tempo de geração: 01/11/2025 às 10:58
+-- Tempo de geração: 03/11/2025 às 08:20
 -- Versão do servidor: 10.4.32-MariaDB
 -- Versão do PHP: 8.2.12
 
@@ -40,7 +40,10 @@ CREATE TABLE `carrinhos` (
 --
 
 INSERT INTO `carrinhos` (`Id`, `DataCriacao`, `Estatus`, `DoadorId`, `CartinhaId`) VALUES
-(13, '2025-10-30 16:15:48', 'Finalizado', 1, 9);
+(18, '2025-11-02 01:16:20', 'Finalizado', 1, 52),
+(19, '2025-11-02 21:07:55', 'Aberto', 1, 1),
+(21, '2025-11-02 22:04:11', 'Finalizado', 2, 9),
+(22, '2025-11-03 04:10:35', 'Aberto', 2, 3);
 
 -- --------------------------------------------------------
 
@@ -58,18 +61,20 @@ CREATE TABLE `cartinhas` (
   `PontoColetaId` int(11) DEFAULT NULL,
   `DataCriacao` date NOT NULL DEFAULT current_timestamp(),
   `ValorEstimado` decimal(10,2) DEFAULT NULL,
-  `DoadorId` int(11) DEFAULT NULL
+  `DoadorId` int(11) DEFAULT NULL,
+  `DataEntrega` date DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Despejando dados para a tabela `cartinhas`
 --
 
-INSERT INTO `cartinhas` (`Id`, `NomeCrianca`, `Idade`, `Sonho`, `Estatus`, `Imagem`, `PontoColetaId`, `DataCriacao`, `ValorEstimado`, `DoadorId`) VALUES
-(1, 'Giovane Gomes', 9, 'Uma boneca', 'Disponível', 'img/cri2.jpg', 1, '2025-10-28', NULL, NULL),
-(3, 'Carlo Antunes', 4, 'UM CARRINHO', 'Disponível', 'img/cri3.jpg', 1, '2025-10-28', 40.50, NULL),
-(9, 'Carlos Antonio', 8, 'Uma Bola de basquete.', 'Entregue', 'img/cri4.jpg', 1, '2025-10-29', 65.40, 1),
-(51, 'Ana teste', 5, 'Um carrinho de bombeiro', 'Disponível', 'img/cri4.jpg', 1, '2025-10-30', 35.00, NULL);
+INSERT INTO `cartinhas` (`Id`, `NomeCrianca`, `Idade`, `Sonho`, `Estatus`, `Imagem`, `PontoColetaId`, `DataCriacao`, `ValorEstimado`, `DoadorId`, `DataEntrega`) VALUES
+(1, 'Giovane Gomes', 9, 'Uma boneca', 'Adotada', 'img/cri2.jpg', 1, '2025-10-28', 45.00, 1, NULL),
+(3, 'Carlo Antunes', 4, 'UM CARRINHO', 'Adotada', 'img/cri3.jpg', 1, '2025-10-28', 40.50, 2, NULL),
+(9, 'Maria Clara', 8, 'Uma Bola de basquete.', 'Entregue', 'img/cri4.jpg', 1, '2025-10-29', 85.40, 2, NULL),
+(51, 'Ana teste', 5, 'Um carrinho de bombeiro', 'Disponível', 'img/69084515d9270.jpg', 1, '2025-10-30', 35.00, NULL, NULL),
+(52, 'teste3', 7, 'teste', 'Entregue', 'img/cri1.jpg', 3, '2025-11-02', 54.00, 1, NULL);
 
 -- --------------------------------------------------------
 
@@ -89,7 +94,12 @@ CREATE TABLE `doadores` (
 --
 
 INSERT INTO `doadores` (`Id`, `Endereco`, `Telefone`, `UsuarioId`) VALUES
-(1, 'rua teste, 50, bairro teste, teste-teste', '11 98765-4321', 3);
+(1, 'rua teste, 50, bairro teste, teste-teste', '11 98765-4321', 3),
+(2, 'rua testeF, n453, Bairro Testef, Testef/TF', '11 23456-7891', 10),
+(3, 'rua testeF, n453, Bairro Testef, Testef/TF', '11 23456-7891', 10),
+(4, '', '', 10),
+(5, 'Rua Testef, n345,Bairro Testef,testef,testef', '11 12345-6789', 10),
+(6, 'Rua Testef, n345,Bairro Testef,testef,testef', '11 12345-6789', 10);
 
 -- --------------------------------------------------------
 
@@ -150,7 +160,8 @@ INSERT INTO `usuarios` (`Id`, `Nome`, `Email`, `Senha`, `Tipo`, `DataCadastro`, 
 (6, 'teste', 'teste@gmail.com', '$2y$10$zzlWpxYNTrjzyYH7ldT/Yu0kqv1FeK2lKVYKuCzHLMk.NReO6g7fq', 'Usuario', '2025-10-27', 1),
 (7, 'teste edição', 'teste2@gmail.com', '$2y$10$lM3wewdPNF3FVPy2eB81E.rNjae/TqkiTUfPQcf4jkahWZwgEahJW', 'Voluntario', '2025-10-28', 0),
 (8, 'teste3', 'teste3@gmail.com', '$2y$10$4QkpQDRFRWzLMHlUEWWFW.Wt3nq9Bs1LiOQQkSt3v1xXcvaGkhEay', 'Admin', '2025-10-28', 1),
-(9, 'celso', 'goncl7@gmail.com', '$2y$10$/oD8SAZts9LzHesZ.EfOH.51W8.LUqk8ERyPG.POqJxEksaFsT.Wq', 'Admin', '2025-10-30', 0);
+(9, 'celso', 'goncl7@gmail.com', '$2y$10$/oD8SAZts9LzHesZ.EfOH.51W8.LUqk8ERyPG.POqJxEksaFsT.Wq', 'Admin', '2025-10-30', 0),
+(10, 'teste final', 'testeF@gmail.com', '$2y$10$uvL/G5/9Ji5IwJUEfYXyZusTMkOS6Bwpvc0T7PHwnW1Hly0AF9fdq', 'Doador', '2025-11-02', 1);
 
 --
 -- Índices para tabelas despejadas
@@ -208,19 +219,19 @@ ALTER TABLE `usuarios`
 -- AUTO_INCREMENT de tabela `carrinhos`
 --
 ALTER TABLE `carrinhos`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
 
 --
 -- AUTO_INCREMENT de tabela `cartinhas`
 --
 ALTER TABLE `cartinhas`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=52;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=53;
 
 --
 -- AUTO_INCREMENT de tabela `doadores`
 --
 ALTER TABLE `doadores`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de tabela `newsletter`
@@ -238,7 +249,7 @@ ALTER TABLE `pontoscoleta`
 -- AUTO_INCREMENT de tabela `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `Id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- Restrições para tabelas despejadas

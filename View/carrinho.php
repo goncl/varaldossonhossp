@@ -55,6 +55,13 @@ $num_adocoes = 0;
     if ($resultado && $resultado->num_rows > 0) {
         $num_adocoes = $resultado->num_rows;
     }
+
+$resultadoFinalizados = $cartinhasController->listarCartinhasFinalizadas($doadorId);
+
+$num_finalizados = 0;
+if ($resultadoFinalizados && $resultadoFinalizados->num_rows > 0) {
+    $num_finalizados = $resultadoFinalizados->num_rows;
+}    
 ?>
 <?php
 // ... após session_start() e includes ...
@@ -92,6 +99,7 @@ if (isset($_GET['msg'])) {
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Minhas Cartinhas Adotadas</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
@@ -143,7 +151,13 @@ if (isset($_GET['msg'])) {
                             <?php endif; ?>
                             <h3>Criança: <?php echo htmlspecialchars($cartinha['NomeCrianca']); ?> (<?php echo htmlspecialchars($cartinha['Idade']); ?> anos)</h3>
                             <p><strong>Sonho:</strong> <?php echo htmlspecialchars($cartinha['Sonho']); ?></p>
-                            <p><strong>Valor Estimado:</strong> R$ <?php echo number_format($cartinha['valorEstimado'], 2, ',', '.'); ?></p>
+                            <p><strong>Valor Estimado:</strong> R$ <?php 
+                                if (isset($cartinha['ValorEstimado'])) {
+                                    echo number_format($cartinha['ValorEstimado'], 2, ',', '.'); 
+                                } else {
+                                    echo '0,00';
+                                }
+                            ?></p>
                             
                             <div class="ponto-coleta-info">
                                 <h4>Local de Entrega:</h4>
@@ -171,6 +185,43 @@ if (isset($_GET['msg'])) {
                 
             <?php else: ?>
                 <p class="mensagem-alerta">Você ainda não adotou nenhuma cartinha. Vá ao <a href="cartinhas.php">Varal Virtual</a> e escolha um sonho para realizar!</p>
+            <?php endif; ?>
+
+        </div>
+        </div> <div class="historico-container">
+            <hr>
+            <h1>🌟 Histórico de Sonhos Realizados</h1>
+            <p>Seus gestos de solidariedade que já fizeram crianças felizes!</p>
+            
+                        <?php if ($num_finalizados > 0 && $resultadoFinalizados): ?>
+                        <h2>Você já finalizou <?php echo $num_finalizados; ?> sonho(s)!</h2>
+                        
+                        <div class="finalizados-list adocoes-list">
+                            <?php while($cartinhaF = $resultadoFinalizados->fetch_assoc()): ?>
+                        
+                        <div class="adocoes-item finalizado-item">
+                            
+                            <?php 
+                                $caminho_foto_f = $cartinhaF['Imagem'] ?? null; 
+                            ?>
+                            <?php if ($caminho_foto_f): ?>
+                                <div class="cartinha-foto">
+                                    <img src="../<?php echo htmlspecialchars($caminho_foto_f); ?>" alt="Foto da Cartinha Finalizada" style="max-width: 40%; height: 20%; border-radius: 8px; opacity: 0.7;">
+                                </div>
+                            <?php endif; ?>
+                            
+                            <h3>Criança: <?php echo htmlspecialchars($cartinhaF['NomeCrianca']); ?></h3>
+                            <p><strong>Sonho:</strong> <?php echo htmlspecialchars($cartinhaF['Sonho']); ?></p>
+                            <p><strong>Finalizado em:</strong> <?php echo date('d/m/Y', strtotime($cartinhaF['DataEntrega'])); ?></p>
+                            
+                            <span class="tag-finalizado">✅ SONHO REALIZADO</span>
+                        </div>
+                    <?php endwhile; ?>
+                    
+                </div>
+                
+            <?php else: ?>
+                <p class="mensagem-alerta">Você ainda não finalizou a entrega de nenhum presente. Que tal começar com as suas adoções ativas?</p>
             <?php endif; ?>
 
         </div>
