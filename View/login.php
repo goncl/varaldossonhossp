@@ -32,8 +32,8 @@
 </head>
 <?php require_once 'includes/header.php'; ?>
 
-    <main>
-        <section class="apresentacao">
+    <main class="form-container">
+        <section class="apresentacao form-section card">
             <div class="container-apresentacao">
                 <img src="../img/logo-sem-fundo.png" alt="nuvem" class="nuvem" width="400">
             </div> 
@@ -48,7 +48,6 @@
             <form class="formulario" action="../Controller/Navegacao.php" method="POST">
                 
                 <input type="text" name="txtEmail" placeholder="Email" required>
-                <br>
                 
                 <input type="password" name="txtSenha" placeholder="Senha" required>
                 

@@ -17,7 +17,7 @@ if (!defined('BASE_URL')) {
                 </ul>              
                 <ul class="menu-direita">
                     <li class="dropdown-item"> 
-                        <a href="#" class="dropbtn">Administrar</a>
+                        <a href="#" class="dropbtn" style="margin-right: 20px;">Administrar</a>
                         <div class="dropdown-content">
                             <a href="<?php echo BASE_URL; ?>View/gerenciarCartinha.php">Gerenciar Cartinhas</a>
                             <a href="<?php echo BASE_URL; ?>View/gerenciarPonto.php">Gerenciar Pontos de Coleta</a>
@@ -30,7 +30,8 @@ if (!defined('BASE_URL')) {
                         </li>
                     <?php else: ?>
                         <li>
-                            <a href="<?php echo BASE_URL; ?>View/login.php">Login</a> 
+                            <a href="<?php echo BASE_URL; ?>View/login.php" style="margin-right: 10px;">Login</a>
+                            <a href="<?php echo BASE_URL; ?>View/cadastro.php">Cadastrar</a> 
                         </li>
                     <?php endif; ?>
                 </ul>

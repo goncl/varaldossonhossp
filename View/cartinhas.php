@@ -3,29 +3,37 @@ if (!isset($_SESSION)) {
     session_start();
 }
 
-    // --- 1. PREPARAÇÃO DA SESSÃO ---
-    // Verifica se há um usuário logado e qual é o tipo (para controle de botão)
-    $isDoador = false;
-    if (isset($_SESSION['Usuarios'])) {
-        require_once '../Model/Usuarios.php';
-        $usuarioLogado = unserialize($_SESSION['Usuarios']);
-        // Verifica se o objeto existe e se o tipo é Doador
-        if ($usuarioLogado && $usuarioLogado->getTipo() === 'Doador') {
-            $isDoador = true;
+// --- 1. PREPARAÇÃO DA SESSÃO E VERIFICAÇÃO DE STATUS ---
+$isLogado = false; // Flag para qualquer usuário logado
+$isDoadorCompleto = false; // Flag para usuário logado E com perfil 'Doador'
+
+if (isset($_SESSION['Usuarios'])) {
+    require_once '../Model/Usuarios.php';
+    // Tenta desserializar o objeto de usuário da sessão
+    $usuarioLogado = unserialize($_SESSION['Usuarios']);
+    
+    if ($usuarioLogado) {
+        $isLogado = true; // Usuário está logado! 🎉
+        
+        // Verifica se ele JÁ tem o perfil de Doador completo
+        if ($usuarioLogado->getTipo() === 'Doador') {
+            $isDoadorCompleto = true;
         }
     }
+}
+// --------------------------------------------------------
 
-    // 1. Incluir e Instanciar o Controller
-    require_once '../Controller/CartinhasController.php';
-    
-    $cartinhasController = new CartinhasController();
+// 2. Incluir e Instanciar o Controller
+require_once '../Controller/CartinhasController.php';
 
-    $cartinhas = $cartinhasController->listarPorStatus('Disponivel');
+$cartinhasController = new CartinhasController();
 
-    $num_cartinhas = 0;
-    if ($cartinhas) {
-        $num_cartinhas = $cartinhas->num_rows;
-    }
+$cartinhas = $cartinhasController->listarPorStatus('Disponivel');
+
+$num_cartinhas = 0;
+if ($cartinhas) {
+    $num_cartinhas = $cartinhas->num_rows;
+}
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -41,6 +49,7 @@ if (!isset($_SESSION)) {
             <h1>Varal Virtual</h1>
             <p>Escolha uma cartinha e realize o sonho de uma criança.</p> 
             <p>Cada adoção é um sorriso transformado em realidade.</p>
+            <div class="linha-varal"></div>
             <?php
                 // Bloco para exibir mensagens de Adoção
                 if (isset($_GET['msg'])) {
@@ -84,61 +93,58 @@ if (!isset($_SESSION)) {
             <?php if ($num_cartinhas > 0): ?>
                 <h2><?php echo $num_cartinhas; ?> Cartinha(s) Disponível(is) para Adoção</h2>
                 
-                <div class="cartinhas-grid">
-                    <?php while($cartinha = $cartinhas->fetch_assoc()): ?>
-                        <div class="cartinha-item">
+                <div class="linha-varal"></div> 
+                    <div class="carrossel-container">
+                    <button id="prevBtn" class="seta">❮</button> 
+                    <div id="cartinhasContainer" class="cartinhas-lista">
+                        <?php while($cartinha = $cartinhas->fetch_assoc()): ?>
+                            <div class="card-cartinha"> 
+                                
+                                <img src="../img/prendedor.png" alt="Prendedor de roupa" class="prendedor">
 
-                            <?php 
-                                $caminho_foto = $cartinha['Imagem'] ?? null; 
-                            ?>
-                            <?php if ($caminho_foto): ?>
-                                <div class="cartinha-foto">
-                                    <img src="../<?php echo htmlspecialchars($caminho_foto); ?>" alt="Foto da Cartinha" style="max-width: 40%; height: 20%; border-radius: 8px;">
-                                </div>
-                            <?php endif; ?>
-                            <h3><?php echo htmlspecialchars($cartinha['NomeCrianca']); ?> (<?php echo htmlspecialchars($cartinha['Idade']); ?> anos)</h3>
-                            <p><strong>Sonho:</strong> <?php echo htmlspecialchars($cartinha['Sonho']); ?></p>
-                            
-                            <?php if (!empty($cartinha['valorEstimado'])): ?>
-                                <p><strong>Valor Estimado:</strong> R$ <?php echo number_format($cartinha['valorEstimado'], 2, ',', '.'); ?></p>
-                            <?php endif; ?>
+                                <?php 
+                                    $caminho_foto = $cartinha['Imagem'] ?? null; 
+                                    // Ajuste o caminho da imagem da cartinha
+                                    $src_foto = $caminho_foto ? "../" . htmlspecialchars($caminho_foto) : "../caminho/para/cartinha-padrao.jpg";
+                                ?>
+                                <img src="<?php echo $src_foto; ?>" alt="Foto da Cartinha" class="carta">
 
-                            <?php if (!empty($cartinha['nomePontoColeta'])): ?>
-                                <p>
-                                    <strong>Ponto de Coleta:</strong> 
-                                    <br>
-                                    Nome: <?php echo htmlspecialchars($cartinha['nomePontoColeta']); ?>
-                                    
-                                    <?php 
-                                    if (!empty($cartinha['enderecoPontoColeta'])): 
-                                    ?>
+                                <h3><?php echo htmlspecialchars($cartinha['NomeCrianca']); ?> (<?php echo htmlspecialchars($cartinha['Idade']); ?> anos)</h3>
+                                <p><strong>Sonho:</strong> <?php echo htmlspecialchars($cartinha['Sonho']); ?></p>
+                                
+                                <?php if (!empty($cartinha['valorEstimado'])): ?>
+                                    <p><strong>Valor Estimado:</strong> R$ <?php echo number_format($cartinha['valorEstimado'], 2, ',', '.'); ?></p>
+                                <?php endif; ?>
+
+                                <?php if (!empty($cartinha['nomePontoColeta'])): ?>
+                                    <p>
+                                        <strong>Ponto de Coleta:</strong> 
                                         <br>
-                                        Endereço: <?php echo htmlspecialchars($cartinha['enderecoPontoColeta']); ?>
-                                    <?php endif; ?>
-                                </p>
-                            <?php else: ?>
-                                <p class="mensagem-alerta">
-                                    <strong>Ponto de Coleta:</strong> Não definido.
-                                    <br>
-                                    *Entre em contato com a administração para saber onde entregar o presente.
-                                </p>
-                            <?php endif; ?>
+                                        Nome: <?php echo htmlspecialchars($cartinha['nomePontoColeta']); ?>
+                                        </p>
+                                <?php else: ?>
+                                    <p class="mensagem-alerta">
+                                        <strong>Ponto de Coleta:</strong> Não definido.
+                                    </p>
+                                <?php endif; ?>
+                                
+                                <p class="status-cartinha"><strong>Status:</strong> <?php echo htmlspecialchars($cartinha['Estatus']); ?></p>
 
-                            <p class="status-cartinha"><strong>Status:</strong> <?php echo htmlspecialchars($cartinha['Estatus']); ?></p>
+                                <?php if (!$isLogado): ?>
+                                    <a href="login.php" class="btn-adotar btn-alerta">Faça login para adotar</a>
+                                <?php elseif (!$isDoadorCompleto): ?>
+                                    <a href="cadastroDoador.php?cartinhaId=<?php echo $cartinha['Id']; ?>" class="btn-adotar btn-aviso">Completar Cadastro Doador</a>
+                                <?php else: ?>
+                                    <a href="../Controller/Navegacao.php?action=adotarCartinha&id=<?php echo $cartinha['Id']; ?>" class="btn">Adotar Cartinha</a>
+                                <?php endif; ?>
 
-                            <?php if ($isDoador): ?>
-                                <a href="../Controller/Navegacao.php?action=adotarCartinha&id=<?php echo $cartinha['Id']; ?>" class="btn-adotar">Adotar Cartinha</a>
-                            <?php else: ?>
-                                <a href="login.php" class="btn-adotar btn-alerta">Faça login para adotar</a>
-                            <?php endif; ?>
-
-                        </div>
-                    <?php endwhile; ?>
-                </div>
-            <?php else: ?>
+                            </div> <?php endwhile; ?>
+                    </div> <button id="nextBtn" class="seta">❯</button> </div>
+                <?php else: ?>
                 <p class="mensagem-alerta">🎉 Todas as cartinhas foram adotadas! Volte em breve.</p>
             <?php endif; ?>
 
         </div>
     </main>
+    <script type="module" src="../js/carousel-initializer.js" defer></script>
 <?php require_once 'includes/footer.php'; ?>

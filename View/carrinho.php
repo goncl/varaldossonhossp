@@ -170,11 +170,11 @@ if (isset($_GET['msg'])) {
                                 <?php endif; ?>
                             </div>
                             <div class="adocoes-botoes">
-                                <a href="../Controller/navegacao.php?acao=finalizar&cartinhaId=<?php echo htmlspecialchars($cartinha['Id']); ?>" class="btn btn-sucesso">
+                                <a href="../Controller/navegacao.php?acao=finalizar&cartinhaId=<?php echo htmlspecialchars($cartinha['Id']); ?>" class="btn">
                                     ✅ Presente Entregue
                                 </a>
                                 
-                                <a href="../Controller/navegacao.php?acao=cancelar&cartinhaId=<?php echo htmlspecialchars($cartinha['Id']); ?>" class="btn btn-alerta" onclick="return confirm('Tem certeza que deseja cancelar esta doação? A cartinha voltará para o varal.');">
+                                <a href="../Controller/navegacao.php?acao=cancelar&cartinhaId=<?php echo htmlspecialchars($cartinha['Id']); ?>" class="btn" onclick="return confirm('Tem certeza que deseja cancelar esta doação? A cartinha voltará para o varal.');">
                                     ❌ Cancelar Adoção
                                 </a>
                             </div>

@@ -83,7 +83,7 @@
                 } 
                 
                 // 4. PADRÃO: Redireciona para a index
-                header("Location: ../View/login.php"); 
+                header("Location: ../index.php"); 
                 exit();
                 
             } else {
@@ -125,11 +125,18 @@
                 $telefone,
                 $endereco
             )) {
-                // Sucesso: Redireciona para a área principal.
-                // A sessão já foi atualizada com o novo Tipo='Doador' dentro do método.
+                // Sucesso: Tenta redirecionar para o destino salvo (a adoção)
+                if (isset($_SESSION['redirect_to'])) {
+                    $destino = $_SESSION['redirect_to'];
+                    unset($_SESSION['redirect_to']);
+                    // Note que agora o destino é a própria ação no Navegacao.php
+                    header("Location: ../Controller/" . $destino); 
+                    exit();
+                } 
+                    // Padrão (se não havia destino salvo): Redireciona para a View de cartinhas
                 header("Location: ../View/cartinhas.php"); 
                 exit();
-            } else {
+                } else {
                 // Falha: Pode ser erro de BD (conexão ou foreign key).
                 $_SESSION['erro_doador'] = "Não foi possível finalizar o cadastro de Doador. Verifique seus dados.";
                 header("Location: ../View/cadastroDoador.php"); // Volta para o formulário
@@ -226,14 +233,15 @@
                 } 
                 
             } else {
+                $destino_original = "Navegacao.php?action=adotarCartinha&id=" . ($_GET['id'] ?? '');
                 if ($usuarioLogado instanceof Usuarios) {
-                    $_SESSION['redirect_to'] = "../View/cartinhas.php?msg=sejaDoador"; // Ou a URL original de adoção
+                    $_SESSION['redirect_to'] = $destino_original; // Guarda a URL de adoção
                     header('Location: ../View/cadastroDoador.php?msg=completeCadastro');
                     exit();
                 }
                 // Redireciona para o login se não for doador ou não estiver logado
                 // Salva o destino para voltar depois do login 
-                $_SESSION['redirect_to'] = "carrinho.php"; // Ou a view que mostra a cartinha
+                $_SESSION['redirect_to'] = $destino_original; // Guarda a URL de adoção
                 header('Location: ../View/login.php?msg=acessoNegado');
                 exit();
             }

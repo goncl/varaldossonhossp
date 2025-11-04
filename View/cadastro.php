@@ -38,8 +38,8 @@
     </style>
 </head>
 <?php require_once 'includes/header.php'; ?>
-    <main>
-        <section class="apresentacao">
+    <main class="form-container">
+        <section class="apresentacao form-section card">
             <h2>Cadastro</h2>
             
             <?php if (!empty($erro_cadastro)): ?>
@@ -50,26 +50,19 @@
             
             <form class="formulario" action="../Controller/Navegacao.php" method="POST">
                 
-                <div>
-                    <input type="text" name="txtNome" placeholder="Nome Completo" required>
+                <input type="text" name="txtNome" placeholder="Nome Completo" required>
+
+                <input type="email" name="txtEmail" placeholder="E-mail" required>
+
+                <input type="password" name="txtSenha" placeholder="Senha" required>
+
+                <div> 
+                    <label>
+                        <input type="checkbox" name="checkNotificacao"> Aceito receber notificações de novas cartinhas
+                    </label>
                 </div>
 
-                <div>
-                    <input type="email" name="txtEmail" placeholder="E-mail" required>
-                </div>
-
-                <div>
-                    <input type="password" name="txtSenha" placeholder="Senha" required>
-                </div>
-
-                <div>
-                    <label><input type="checkbox" name="checkNotificacao"> Aceito receber notificações de novas cartinhas</label>
-                </div>
-
-                <div>
-                    <button type="submit" name="btnCadastrar" class="btn">Cadastrar</button>
-                </div>
-                        
+                <button type="submit" name="btnCadastrar" class="btn">Cadastrar</button>
             </form>
         </section>
     </main>

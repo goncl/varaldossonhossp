@@ -67,24 +67,26 @@
                 die("Connection failed: " . $conn->connect_error);
             }
 
-            $sql = "INSERT INTO cartinhas (NomeCrianca, Idade, Sonho, Estatus, Imagem, PontoColetaId, ValorEstimado) 
-                    VALUES (?, ?, ?, ?, ?, ?, ?)";
+            $sql = "INSERT INTO cartinhas (NomeCrianca, Idade, Sonho, Estatus, Imagem, PontoColetaId, ValorEstimado, DataEntrega) 
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
             
             $stmt = $conn->prepare($sql);
             
             // Tratando PontoColetaId para NULL (se estiver vazio)
             $pontoColeta = $this->pontoColetaId ?: null;
             $valorEst = $this->valorEstimado ?: null;
+            $dataEntr = $this->dataEntrega ?: null;
 
             // Tipos: s (string), i (integer), d (double)
-            $stmt->bind_param("sissssd", 
+            $stmt->bind_param("sissssds", 
                 $this->nomeCrianca, 
                 $this->idade, 
                 $this->sonho, 
                 $this->estatus, 
                 $this->imagem, 
                 $pontoColeta,
-                $valorEst // Corrigido para $valorEst (que pode ser null)
+                $valorEst, // Corrigido para $valorEst (que pode ser null)
+                $dataEntr
             );
             
             $sucesso = $stmt->execute();
@@ -380,7 +382,7 @@
          * @param int $id ID da cartinha.
          * @return bool Retorna true em caso de sucesso.
          */
-        public function finalizarEntregaNoBD($cartinhaId)
+        public function finalizarNoBD($cartinhaId)
         {
             // 1. Conexão
             require_once 'ConexaoBD.php';

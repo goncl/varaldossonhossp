@@ -16,13 +16,42 @@ if(!isset($_SESSION)) {
 
     <main>
         <?php
-        if (isset($_SESSION['erro_doador'])) {
-            echo '<div style="color: red; padding: 10px; border: 1px solid red;">';
-            echo htmlspecialchars($_SESSION['erro_doador']); // Exibe a mensagem de erro
-            echo '</div>';
-            unset($_SESSION['erro_doador']); // Limpa a sessão após exibir
-        }
-        ?>
+            $mensagemPrincipal = '';
+            $classeMensagem = '';
+            $tituloMensagem = '';
+
+            // --- 1. PRIORIDADE: MENSAGEM DE REDIRECIONAMENTO PARA ADOÇÃO ---
+            if (isset($_GET['msg']) && $_GET['msg'] === 'completeCadastro') {
+                
+                // Tenta extrair a ID da Cartinha salva no redirect_to da sessão
+                $cartinhaTxt = '';
+                if (isset($_SESSION['redirect_to']) && preg_match('/&id=(\d+)/', $_SESSION['redirect_to'], $matches)) {
+                    $cartinhaId = $matches[1];
+                    $cartinhaTxt = " para finalizar a adoção da cartinha **#$cartinhaId**!";
+                }
+                
+                $tituloMensagem = '🛑 Quase lá! Cadastro Pendente';
+                $mensagemPrincipal = 'Complete seu cadastro de Doador agora' . $cartinhaTxt . '<br>Após finalizar, você será automaticamente redirecionado para confirmar a adoção.';
+                $classeMensagem = 'mensagem-aviso-importante'; // Usaremos a classe amarela/laranja
+                
+            } 
+            // --- 2. SE NÃO HOUVER A MENSAGEM PRINCIPAL, VERIFICA ERROS DE SESSÃO ---
+            elseif (isset($_SESSION['erro_doador'])) {
+                
+                $tituloMensagem = '❌ Erro no Formulário';
+                $mensagemPrincipal = htmlspecialchars($_SESSION['erro_doador']); // Exibe a mensagem de erro
+                $classeMensagem = 'mensagem-erro-sessao'; // Usaremos uma classe vermelha
+                unset($_SESSION['erro_doador']); // Limpa a sessão após exibir
+            }
+
+            // --- 3. EXIBE A MENSAGEM (SE HOUVER ALGUMA) ---
+            if ($mensagemPrincipal) {
+                echo '<div class="' . $classeMensagem . '">';
+                echo '<h3>' . $tituloMensagem . '</h3>';
+                echo '<p>' . $mensagemPrincipal . '</p>';
+                echo '</div>';
+            }
+            ?>
         <h1>Complete seu Cadastro</h1>
         <p>Insira suas informações de contato para finalizar o registro como Doador.</p>
         <br/>
